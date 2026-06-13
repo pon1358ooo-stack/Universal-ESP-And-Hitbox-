@@ -1,0 +1,29 @@
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+_G.HeadSize = 20
+_G.Disabled = true
+
+local function CanAffect(player)
+    if not player or player == LocalPlayer then return false end
+    if not player.Team or not LocalPlayer.Team then return true end
+    return player.Team ~= LocalPlayer.Team
+end
+
+game:GetService("RunService").RenderStepped:Connect(function()
+    if not _G.Disabled then return end
+
+    for _, v in ipairs(Players:GetPlayers()) do
+        if CanAffect(v) and v.Character and v.Character:FindFirstChild("HumanoidRootPart") then
+            pcall(function()
+                local hrp = v.Character.HumanoidRootPart
+
+                hrp.Size = Vector3.new(_G.HeadSize, _G.HeadSize, _G.HeadSize)
+                hrp.Transparency = 1
+                hrp.BrickColor = BrickColor.new("Really blue")
+                hrp.Material = Enum.Material.Neon
+                hrp.CanCollide = false
+            end)
+        end
+    end
+end)
